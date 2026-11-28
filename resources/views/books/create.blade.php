@@ -6,27 +6,27 @@
         @csrf
         <div class="mb-3">
             <label for="title" class="form-label">Titre</label>
-            <input type="text" class="form-control" id="title" name="title">
+            <input type="text" class="form-control" id="title" name="title" value="{{ old('title') }}" required maxlength="255">
         </div>
         <div class="mb-3">
             <label for="author" class="form-label">Auteur</label>
-            <input type="text" class="form-control" id="author" name="author">
+            <input type="text" class="form-control" id="author" name="author" value="{{ old('author') }}" required maxlength="255">
         </div>
         <div class="mb-3">
             <label for="isbn" class="form-label">ISBN</label>
-            <input type="text" class="form-control" id="isbn" name="isbn">
+            <input type="text" class="form-control" id="isbn" name="isbn" value="{{ old('isbn') }}" required maxlength="255">
         </div>
         <div class="mb-3">
             <label for="publisher" class="form-label">Éditeur</label>
-            <input type="text" class="form-control" id="publisher" name="publisher">
+            <input type="text" class="form-control" id="publisher" name="publisher" value="{{ old('publisher') }}" required maxlength="255">
         </div>
         <div class="mb-3">
             <label for="year" class="form-label">Année</label>
-            <input type="text" class="form-control" id="year" name="year">
+            <input type="number" class="form-control" id="year" name="year" value="{{ old('year') }}" required min="1" max="9999" step="1">
         </div>
         <div class="mb-3">
             <label for="copies" class="form-label">Copies</label>
-            <input type="text" class="form-control" id="copies" name="copies">
+            <input type="number" class="form-control" id="copies" name="copies" value="{{ old('copies') }}" required min="0" max="2147483647" step="1">
         </div>
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>

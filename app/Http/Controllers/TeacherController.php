@@ -76,7 +76,7 @@ class TeacherController extends Controller
     {
         $teacher = Teacher::findOrFail($id);
 
-        return view('Teachers.edit' , compact('teacher'));
+        return view('teachers.edit' , compact('teacher'));
     }
 
     /**
@@ -88,10 +88,14 @@ class TeacherController extends Controller
     $validated = $request->validate([
         'nom' => 'required|string|max:255',
         'prenom' => 'required|string|max:255',
-        'email' => 'required|email|unique:teachers,email,' . $teacher->id,
-        'password' => 'required|string|min:8|max:255'
+        'email' => 'required|email|max:255|unique:teachers,email,' . $teacher->id,
+        'password' => 'nullable|string|min:8|max:255'
     ]);
-    $validated['password'] = Hash::make($validated['password']);
+    if (!empty($validated['password'])) {
+        $validated['password'] = Hash::make($validated['password']);
+    } else {
+        unset($validated['password']);
+    }
     $teacher->update($validated);
 
     return redirect()->route('teachers.index')->with('success', 'Teacher updated successfully');

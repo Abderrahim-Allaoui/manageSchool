@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\book;
+use App\Models\Book;
 
 class BookController extends Controller
 {
@@ -29,12 +29,15 @@ class BookController extends Controller
      */
     public function store(Request $request)
     {
-        $book = new Book;
-        $book->title = $request->input('title');
-        $book->author = $request->input('author');
-        $book->publisher = $request->input('publisher');
-        $book->isbn = $request->input('isbn');
-        $book->save();
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'publisher' => 'required|string|max:255',
+            'isbn' => 'required|string|max:255',
+            'year' => 'required|integer|between:1,9999',
+            'copies' => 'required|integer|between:0,2147483647',
+        ]);
+        Book::create($validated);
         return redirect()->route('books.index');
     }
 
@@ -62,11 +65,15 @@ class BookController extends Controller
     public function update(Request $request, $id)
     {
         $book = Book::findOrFail($id);
-        $book->title = $request->input('title');
-        $book->author = $request->input('author');
-        $book->publisher = $request->input('publisher');
-        $book->isbn = $request->input('isbn');
-        $book->save();
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'publisher' => 'required|string|max:255',
+            'isbn' => 'required|string|max:255',
+            'year' => 'required|integer|between:1,9999',
+            'copies' => 'required|integer|between:0,2147483647',
+        ]);
+        $book->update($validated);
         return redirect()->route('books.index');
     }
 
