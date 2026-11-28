@@ -39,7 +39,7 @@
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
 
-            <a class="nav-link active" aria-current="page" href="{{ url('/home')}}">Home</a>
+            <a class="nav-link active" aria-current="page" href="{{ url('/')}}">Home</a>
           </li>
 
           <li class="nav-item">
@@ -149,6 +149,18 @@
            
 
             <div class="container">
+            @if (session('success'))
+              <div class="alert alert-success" role="status">{{ session('success') }}</div>
+            @endif
+            @if ($errors->any())
+              <div class="alert alert-danger" role="alert">
+                <ul class="mb-0">
+                  @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                  @endforeach
+                </ul>
+              </div>
+            @endif
             @yield('content')
 
             </div>

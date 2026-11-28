@@ -38,6 +38,7 @@
         </table>
  
  
+        {{ $teachers->links() }}
         <a href="{{ route('teachers.create') }}" class="btn btn-primary mb-3">Ajouter un enseignant</a>
     </div>
 @endsection

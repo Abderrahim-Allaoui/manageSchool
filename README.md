@@ -76,6 +76,18 @@ npm run dev                 # Vite (dev assets)
 php artisan serve           # → http://localhost:8000
 ```
 
+## Tests
+
+```bash
+php artisan test
+npm run build
+```
+
+PHPUnit utilise une base SQLite en mémoire isolée de la base configurée dans
+`.env`. Activer les extensions PHP `pdo_sqlite`, `mbstring`, `fileinfo` et `gd`
+pour les tests CRUD et les photos. Voir [le rapport d'audit](docs/audit.md)
+pour les corrections et les limites restantes.
+
 ## 📁 Structure
 
 ```
@@ -91,8 +103,8 @@ routes/web.php            routes REST + routes explicites par ressource
 
 ## 📌 À noter
 
-- Les routes sont déclarées en `Route::resource(...)` **et** explicitement, pour
-  garder un contrôle précis sur les URLs (`/students/{id}/edit`, etc.).
+- Les routes CRUD sont déclarées une seule fois via `Route::resource(...)`,
+  avec les paramètres attendus par le model binding de Laravel.
 - Les profils administrateurs portent un `role` (`admin`, `teacher`, `student`),
   prêt pour une extension d'authentification et de contrôle d'accès.
 - Le module `books` gère le nombre d'exemplaires — base d'un futur

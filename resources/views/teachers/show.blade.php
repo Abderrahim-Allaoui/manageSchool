@@ -5,7 +5,7 @@
         <h1>Détails de l'enseignant</h1>
         <div class="form-group">
             <label for="name">Nom :</label>
-            <input type="text" class="form-control" id="name" name="name" value="{{ $teacher->name }}" disabled>
+            <input type="text" class="form-control" id="name" name="name" value="{{ $teacher->nom }}" disabled>
         </div>
         <div class="form-group">
             <label for="email">Adresse e-mail :</label>

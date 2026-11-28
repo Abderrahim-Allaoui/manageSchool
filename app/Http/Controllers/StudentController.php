@@ -38,16 +38,16 @@ class StudentController extends Controller
      public function store(Request $request)
      {
          $validatedData = $request->validate([
-             'name' => 'required|max:255',
-             'email' => 'required|max:255',
+             'name' => 'required|string|max:255',
+             'email' => 'required|email|max:255',
              'phone' => 'required',
-             'section' => 'required|max:255',
-             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+             'section' => 'required|string|max:255',
+             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
          ]);
   
          if ($image = $request->file('image')) {
-             $destinationPath = 'image/';
-             $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+             $destinationPath = public_path('image');
+             $profileImage = $image->hashName();
              $image->move($destinationPath, $profileImage);
              $validatedData['image'] = "$profileImage";
          }
@@ -82,18 +82,20 @@ class StudentController extends Controller
     public function update(Request $request, Student $student)
     {
     $validatedData = $request->validate([
-        'name' => 'required|max:255',
-        'email' => 'required|max:255',
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|max:255',
         'phone' => 'required',
-        'section' => 'required|max:255',
-        'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        'section' => 'required|string|max:255',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
     ]);
 
     if ($image = $request->file('image')) {
-        $destinationPath = 'image/';
-        $profileImage = date('YmdHis') . "." . $image->getClientOriginalExtension();
+        $destinationPath = public_path('image');
+        $profileImage = $image->hashName();
         $image->move($destinationPath, $profileImage);
         $validatedData['image'] = "$profileImage";
+    } else {
+        unset($validatedData['image']);
     }
 
     $student->update($validatedData);
